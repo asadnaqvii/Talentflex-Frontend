@@ -46,9 +46,9 @@ export default function ChallengesPage() {
     <div className="flex-1 bg-white rounded-tl-3xl overflow-hidden">
       <TopBar title="Challenge Hub" />
       
-      {/* Role Selector */}
-      <div className="px-8 pt-6">
-        <div className="flex items-center gap-2 px-4 py-2 border border-[#B5B5B5] rounded-lg w-fit">
+      {/* Role Selector - Responsive */}
+      <div className="px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <div className="flex items-center gap-2 px-3 sm:px-4 py-2 border border-[#B5B5B5] rounded-lg w-fit text-sm sm:text-base">
           <span className="text-[#1A1A1A]">Graphic Designer</span>
           <svg className="w-4 h-4 text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -56,8 +56,8 @@ export default function ChallengesPage() {
         </div>
       </div>
       
-      {/* Content */}
-      <div className="px-8 py-6 space-y-6">
+      {/* Content - Responsive */}
+      <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
         {/* Search and Filter */}
         <SearchAndFilter
           searchQuery={searchQuery}

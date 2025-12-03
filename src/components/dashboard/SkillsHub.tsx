@@ -20,7 +20,7 @@ export default function SkillsHub() {
   const router = useRouter();
   
   return (
-    <div className="bg-white border border-[#EDEDED] rounded-3xl p-6 space-y-4">
+    <div className="bg-white border border-[#EDEDED] rounded-3xl p-4 lg:p-6 space-y-4">
       {/* Header */}
       <div className="flex justify-between items-center">
         <h2 className="text-xl font-bold text-[#1A1A1A]">Skills Hub</h2>
@@ -33,7 +33,8 @@ export default function SkillsHub() {
       </div>
 
       {/* Course Card */}
-      <div className="bg-white border border-[#EDEDED] rounded-2xl p-3">
+      <div className="bg-white border border-[#EDEDED] rounded-2xl p-3 cursor-pointer hover:shadow-md transition-all hover:border-[#3D80F8]"
+           onClick={() => router.push(`/course/${skillCourse.id}`)}>
         {/* Course Header */}
         <div className="h-[132px] rounded-xl mb-3 relative overflow-hidden">
           {skillCourse.backgroundImage && (

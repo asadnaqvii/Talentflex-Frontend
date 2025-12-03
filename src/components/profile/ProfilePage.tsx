@@ -25,13 +25,13 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="flex-1 bg-white rounded-tl-3xl overflow-hidden">
+    <div className="flex-1 bg-white rounded-tl-3xl overflow-hidden min-h-screen">
       <TopBar title="Profile" />
       
-      {/* Content */}
-      <div className="flex gap-16 p-8">
-        {/* Left Column - Profile Info */}
-        <div className="w-[480px] flex-shrink-0">
+      {/* Content - Responsive */}
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 p-4 lg:p-8">
+        {/* Left Column - Profile Info - Full width on mobile */}
+        <div className="w-full lg:w-[480px] lg:flex-shrink-0">
           <ProfileHeader
             name={profileData.name}
             role={profileData.role}
@@ -45,8 +45,8 @@ export default function ProfilePage() {
           />
         </div>
 
-        {/* Right Column - Rewards and Certificates */}
-        <div className="flex-1 space-y-8">
+        {/* Right Column - Rewards and Certificates - Full width on mobile */}
+        <div className="flex-1 space-y-6 lg:space-y-8">
           <RewardsSection rewards={rewardsData} />
           <CertificatesSection certificates={certificatesData} />
         </div>

@@ -67,7 +67,7 @@ export default function DateTimeModal({ isOpen, onClose, onConfirm }: DateTimeMo
       days.push(
         <button
           key={`prev-${day}`}
-          className="h-10 w-full rounded-lg flex items-center justify-center text-sm text-[#D3D3D3] cursor-default"
+          className="h-8 sm:h-10 w-full rounded-lg flex items-center justify-center text-xs sm:text-sm text-[#D3D3D3] cursor-default"
           disabled
         >
           {day}
@@ -89,7 +89,7 @@ export default function DateTimeModal({ isOpen, onClose, onConfirm }: DateTimeMo
           key={day}
           onClick={() => handleDateClick(day)}
           className={`
-            h-10 w-full rounded-lg flex items-center justify-center text-sm transition-colors
+            h-8 sm:h-10 w-full rounded-lg flex items-center justify-center text-xs sm:text-sm transition-colors
             ${isSelected 
               ? 'bg-[#3D80F8] text-white font-medium' 
               : 'text-[#1A1A1A] hover:bg-[#F6F6F6] cursor-pointer'
@@ -108,7 +108,7 @@ export default function DateTimeModal({ isOpen, onClose, onConfirm }: DateTimeMo
       days.push(
         <button
           key={`next-${day}`}
-          className="h-10 w-full rounded-lg flex items-center justify-center text-sm text-[#D3D3D3] cursor-default"
+          className="h-8 sm:h-10 w-full rounded-lg flex items-center justify-center text-xs sm:text-sm text-[#D3D3D3] cursor-default"
           disabled
         >
           {day}
@@ -127,62 +127,62 @@ export default function DateTimeModal({ isOpen, onClose, onConfirm }: DateTimeMo
         onClick={onClose}
       />
       
-      {/* Modal */}
+      {/* Modal - Responsive */}
       <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-3xl p-8 w-[520px]">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-[#1A1A1A] tracking-[-0.02em]">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 w-full max-w-[520px]">
+          {/* Header - Responsive */}
+          <div className="flex items-center justify-between mb-4 sm:mb-6 lg:mb-8">
+            <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#1A1A1A] tracking-[-0.02em]">
               Schedule Your Interview
             </h2>
             <button
               onClick={onClose}
-              className="w-6 h-6 flex items-center justify-center"
+              className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center"
             >
-              <X className="w-6 h-6 text-[#676767]" strokeWidth={2} />
+              <X className="w-5 h-5 sm:w-6 sm:h-6 text-[#676767]" strokeWidth={2} />
             </button>
           </div>
           
-          {/* Calendar Container */}
-          <div className="border border-[#EDEDED] rounded-xl p-3 mb-8">
-            {/* Month Navigation */}
-            <div className="flex items-center justify-between bg-[#F6F6F6] rounded-lg p-1.5 mb-2">
+          {/* Calendar Container - Responsive */}
+          <div className="border border-[#EDEDED] rounded-xl p-2 sm:p-3 mb-4 sm:mb-6 lg:mb-8">
+            {/* Month Navigation - Responsive */}
+            <div className="flex items-center justify-between bg-[#F6F6F6] rounded-lg p-1 sm:p-1.5 mb-2">
               <button
                 onClick={handlePrevMonth}
-                className="w-6 h-6 bg-white rounded-md shadow-sm flex items-center justify-center hover:shadow-md transition-shadow"
+                className="w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-md shadow-sm flex items-center justify-center hover:shadow-md transition-shadow"
               >
-                <ChevronLeft className="w-4 h-4 text-[#1A1A1A]" strokeWidth={2} />
+                <ChevronLeft className="w-3 h-3 sm:w-4 sm:h-4 text-[#1A1A1A]" strokeWidth={2} />
               </button>
-              <span className="text-sm font-semibold text-[#1A1A1A] tracking-[-0.02em]">
+              <span className="text-xs sm:text-sm font-semibold text-[#1A1A1A] tracking-[-0.02em]">
                 {monthNames[currentMonth.getMonth()]}, {currentMonth.getFullYear()}
               </span>
               <button
                 onClick={handleNextMonth}
-                className="w-6 h-6 bg-white rounded-md shadow-sm flex items-center justify-center hover:shadow-md transition-shadow"
+                className="w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-md shadow-sm flex items-center justify-center hover:shadow-md transition-shadow"
               >
-                <ChevronRight className="w-4 h-4 text-[#1A1A1A]" strokeWidth={2} />
+                <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-[#1A1A1A]" strokeWidth={2} />
               </button>
             </div>
             
-            {/* Weekday Headers */}
-            <div className="grid grid-cols-7 gap-2 mb-2">
+            {/* Weekday Headers - Responsive */}
+            <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-2">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
-                <div key={index} className="text-center text-sm font-semibold text-[#969699] py-1">
+                <div key={index} className="text-center text-xs sm:text-sm font-semibold text-[#969699] py-0.5 sm:py-1">
                   {day}
                 </div>
               ))}
             </div>
             
-            {/* Calendar Grid */}
-            <div className="grid grid-cols-7 gap-2">
+            {/* Calendar Grid - Responsive */}
+            <div className="grid grid-cols-7 gap-1 sm:gap-2">
               {renderCalendarDays()}
             </div>
           </div>
           
-          {/* Set Schedule Button */}
+          {/* Set Schedule Button - Responsive */}
           <button
             onClick={handleConfirm}
-            className="w-full bg-[#3D80F8] text-white font-bold text-base py-4 rounded-lg hover:bg-blue-600 transition-colors tracking-[-0.02em]"
+            className="w-full bg-[#3D80F8] text-white font-bold text-sm sm:text-base py-3 sm:py-4 rounded-lg hover:bg-blue-600 transition-colors tracking-[-0.02em]"
           >
             Set Schedule
           </button>

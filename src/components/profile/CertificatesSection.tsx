@@ -13,7 +13,7 @@ interface CertificateCardProps {
 
 function CertificateCard({ title, level, instructor, duration, image, instructorAvatar }: CertificateCardProps) {
   return (
-    <div className="w-80 border border-[#EDEDED] rounded-2xl p-4">
+    <div className="w-full sm:w-80 border border-[#EDEDED] rounded-2xl p-3 lg:p-4">
       <div className="space-y-5">
         {/* Certificate Image */}
         <div className="relative w-full h-[240px] rounded-xl overflow-hidden">
@@ -117,15 +117,13 @@ export default function CertificatesSection({ certificates }: CertificatesSectio
         </div>
       </div>
 
-      {/* Certificates Grid */}
+      {/* Certificates Grid - Responsive */}
       <div 
         ref={scrollRef}
-        className="flex gap-4 overflow-x-auto scrollbar-hide"
+        className="flex gap-4 overflow-x-auto scrollbar-hide pb-2"
         style={{ 
           scrollbarWidth: 'none', 
-          msOverflowStyle: 'none',
-          width: '100%',
-          maxWidth: 'calc(2 * 320px + 16px)' // Show exactly 2 cards: 320px each + 16px gap
+          msOverflowStyle: 'none'
         }}
       >
         {certificates.map((certificate) => (

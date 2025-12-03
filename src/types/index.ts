@@ -53,7 +53,8 @@ export interface AITool {
   name: string;
   description: string;
   pricing: string;
+  period?: string;
   rating: number;
-  logo: React.ReactNode;
+  logo: string;
   backgroundColor: string;
 }

@@ -1,204 +1,87 @@
 "use client";
 
-import TopBar from '@/components/layout/TopBar';
+import Image from 'next/image';
+import TopBar from '../layout/TopBar';
 
 export default function AICoachPage() {
-
   return (
-    <div className="flex-1 bg-white rounded-tl-3xl overflow-hidden">
+    <div className="w-full bg-white rounded-tl-[24px] overflow-hidden flex flex-col" style={{ minHeight: '800px' }}>
+      {/* Top Bar */}
       <TopBar title="AI Career Coach" />
-      <div className="p-8">
-        <div className="flex justify-end mb-8">
-          <button className="bg-[#3D80F8] text-white rounded-lg px-6 py-2 hover:bg-blue-600">
-            New Session
-          </button>
-        </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left Column - Chat */}
-            <div className="lg:col-span-2">
-              {/* Chat Interface */}
-              <div className="bg-white border border-[#EDEDED] rounded-xl p-6 h-[600px] flex flex-col">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
-                    <span className="text-white text-2xl">🤖</span>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">AI Career Coach</h3>
-                    <p className="text-gray-600 text-sm">Online • Ready to help</p>
-                  </div>
-                </div>
-
-                {/* Chat Messages */}
-                <div className="flex-1 overflow-y-auto space-y-4 mb-4">
-                  {/* AI Message */}
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
-                      <span className="text-white text-sm">🤖</span>
-                    </div>
-                    <div className="bg-gray-100 rounded-2xl p-4 max-w-[80%]">
-                      <p className="text-gray-800">
-                        Hello John! I'm your AI Career Coach. I'm here to help you with career guidance, 
-                        skill development recommendations, and answering any questions about your professional growth. 
-                        How can I assist you today?
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* User Message */}
-                  <div className="flex items-start gap-3 justify-end">
-                    <div className="bg-[#3D80F8] rounded-2xl p-4 max-w-[80%]">
-                      <p className="text-white">
-                        I want to transition from product design to UX research. What skills should I focus on developing?
-                      </p>
-                    </div>
-                    <div className="w-8 h-8 rounded-full overflow-hidden">
-                      <img src="/images/avatar-1.png" alt="John" className="w-full h-full object-cover" />
-                    </div>
-                  </div>
-
-                  {/* AI Response */}
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
-                      <span className="text-white text-sm">🤖</span>
-                    </div>
-                    <div className="bg-gray-100 rounded-2xl p-4 max-w-[80%]">
-                      <p className="text-gray-800 mb-3">
-                        Great question! Transitioning from product design to UX research is a natural progression. 
-                        Here are the key skills to focus on:
-                      </p>
-                      <ul className="space-y-2 text-gray-800">
-                        <li className="flex items-start gap-2">
-                          <span className="text-[#3D80F8]">•</span>
-                          <span><strong>Research Methodologies:</strong> Learn qualitative and quantitative research methods</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-[#3D80F8]">•</span>
-                          <span><strong>Data Analysis:</strong> Statistical analysis and user behavior insights</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-[#3D80F8]">•</span>
-                          <span><strong>User Interviewing:</strong> Conducting effective user interviews and surveys</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-[#3D80F8]">•</span>
-                          <span><strong>Tools Proficiency:</strong> UserTesting, Hotjar, Google Analytics, Miro</span>
-                        </li>
-                      </ul>
-                      <p className="text-gray-800 mt-3">
-                        I recommend starting with our "UX Research Fundamentals" course. Would you like me to create a personalized learning path for you?
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Chat Input */}
-                <div className="flex gap-3">
-                  <input 
-                    type="text" 
-                    placeholder="Ask me anything about your career..." 
-                    className="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3D80F8]"
-                  />
-                  <button className="bg-[#3D80F8] text-white px-6 py-3 rounded-lg hover:bg-blue-600">
-                    Send
-                  </button>
-                </div>
+      
+      {/* Main Container - Responsive */}
+      <div className="flex-1 flex justify-center items-center px-4 sm:px-6 pt-8 sm:pt-12 pb-12 sm:pb-20">
+        <div className="w-full max-w-4xl">
+          {/* Header Section - Responsive */}
+          <div className="flex flex-col items-center gap-6 sm:gap-8 mb-8 sm:mb-12">
+            {/* AI Chat Icon - Responsive */}
+            <div className="flex items-center gap-4 sm:gap-8 p-4 sm:p-8 border border-[#D3D3D3] rounded-full">
+              <div className="w-12 h-12 sm:w-16 sm:h-16">
+                <Image 
+                  src="/icons/ai-chat.svg" 
+                  alt="AI Chat" 
+                  width={64} 
+                  height={64} 
+                  className="w-full h-full"
+                />
               </div>
             </div>
+            
+            {/* Greeting - Responsive */}
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center bg-gradient-to-r from-[#D96570] to-[#4B83F0] bg-clip-text text-transparent leading-[1.25] tracking-[-0.02em]">
+              Hello, John
+            </h1>
+          </div>
 
-            {/* Right Column - Suggestions & Actions */}
-            <div className="space-y-6">
-              {/* Quick Actions */}
-              <div className="bg-white border border-[#EDEDED] rounded-xl p-6">
-                <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
-                <div className="space-y-3">
-                  <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-medium text-gray-800">Career Path Analysis</div>
-                    <div className="text-sm text-gray-600">Get personalized career recommendations</div>
+          {/* Main Input Section - Responsive */}
+          <div className="flex flex-col items-center gap-4">
+            {/* Input Container - Responsive */}
+            <div className="w-full border-2 border-[#EDEDED] rounded-xl p-3 sm:p-4">
+              <textarea 
+                placeholder="Ask anything in here" 
+                className="w-full text-sm sm:text-base text-[#676767] font-normal font-sans leading-5 sm:leading-6 tracking-[-0.02em] resize-none border-none outline-none"
+                rows={1}
+              />
+              
+              {/* Action Buttons - Responsive */}
+              <div className="flex items-center justify-between mt-3 sm:mt-4">
+                <div className="flex items-center gap-1 sm:gap-2">
+                  {/* Add Button */}
+                  <button className="flex items-center p-1.5 sm:p-2 border border-[#D3D3D3] rounded-lg hover:bg-gray-50">
+                    <Image src="/icons/plus.svg" alt="Add" width={24} height={24} className="w-5 h-5 sm:w-6 sm:h-6" />
                   </button>
                   
-                  <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-medium text-gray-800">Skill Gap Assessment</div>
-                    <div className="text-sm text-gray-600">Identify skills to develop</div>
-                  </button>
-                  
-                  <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-medium text-gray-800">Resume Review</div>
-                    <div className="text-sm text-gray-600">Get AI feedback on your resume</div>
-                  </button>
-                  
-                  <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-medium text-gray-800">Interview Prep</div>
-                    <div className="text-sm text-gray-600">Practice with mock interviews</div>
+                  {/* Research Button - Hide text on mobile */}
+                  <button className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1.5 sm:py-2 border border-[#D3D3D3] rounded-lg hover:bg-gray-50">
+                    <Image src="/icons/light-bulb.svg" alt="Research" width={24} height={24} className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <span className="hidden sm:inline text-sm text-[#676767] font-normal font-sans leading-[1.428] tracking-[-0.02em]">Research</span>
                   </button>
                 </div>
+                
+                {/* Microphone Button */}
+                <button className="flex items-center p-1.5 sm:p-2 border border-[#D3D3D3] rounded-lg hover:bg-gray-50">
+                  <Image src="/icons/microphone.svg" alt="Voice" width={24} height={24} className="w-5 h-5 sm:w-6 sm:h-6" />
+                </button>
               </div>
-
-              {/* Recent Topics */}
-              <div className="bg-white border border-[#EDEDED] rounded-xl p-6">
-                <h3 className="text-lg font-semibold mb-4">Recent Topics</h3>
-                <div className="space-y-3">
-                  <div className="p-3 bg-gray-50 rounded-lg">
-                    <div className="font-medium text-sm text-gray-800">UX Research Transition</div>
-                    <div className="text-xs text-gray-600">2 hours ago</div>
-                  </div>
-                  
-                  <div className="p-3 bg-gray-50 rounded-lg">
-                    <div className="font-medium text-sm text-gray-800">Salary Negotiation Tips</div>
-                    <div className="text-xs text-gray-600">1 day ago</div>
-                  </div>
-                  
-                  <div className="p-3 bg-gray-50 rounded-lg">
-                    <div className="font-medium text-sm text-gray-800">Portfolio Optimization</div>
-                    <div className="text-xs text-gray-600">3 days ago</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* AI Insights */}
-              <div className="bg-white border border-[#EDEDED] rounded-xl p-6">
-                <h3 className="text-lg font-semibold mb-4">AI Insights</h3>
-                <div className="space-y-4">
-                  <div className="p-4 bg-blue-50 rounded-lg">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">💡</span>
-                      <div>
-                        <h4 className="font-medium text-blue-800">Skill Recommendation</h4>
-                        <p className="text-sm text-blue-700">
-                          Based on your interests, learning user research would be a great next step for your career growth.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 bg-green-50 rounded-lg">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">📈</span>
-                      <div>
-                        <h4 className="font-medium text-green-800">Market Trend</h4>
-                        <p className="text-sm text-green-700">
-                          UX Researchers are in high demand with 15% job growth projected in your area.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 bg-purple-50 rounded-lg">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">🎯</span>
-                      <div>
-                        <h4 className="font-medium text-purple-800">Goal Reminder</h4>
-                        <p className="text-sm text-purple-700">
-                          You're 70% through your current learning goal! Keep up the great work.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            </div>
+            
+            {/* Suggestion Pills - Responsive */}
+            <div className="flex gap-2 flex-wrap justify-center">
+              <button className="px-3 sm:px-4 py-1.5 sm:py-2 border border-[#D3D3D3] rounded-lg hover:bg-gray-50 transition-colors">
+                <span className="text-xs sm:text-sm text-[#676767] font-normal font-sans leading-[1.428] tracking-[-0.02em]">Career Path Suggestions</span>
+              </button>
+              
+              <button className="px-3 sm:px-4 py-1.5 sm:py-2 border border-[#D3D3D3] rounded-lg hover:bg-gray-50 transition-colors">
+                <span className="text-xs sm:text-sm text-[#676767] font-normal font-sans leading-[1.428] tracking-[-0.02em]">Skill Improvement Tips</span>
+              </button>
+              
+              <button className="px-3 sm:px-4 py-1.5 sm:py-2 border border-[#D3D3D3] rounded-lg hover:bg-gray-50 transition-colors">
+                <span className="text-xs sm:text-sm text-[#676767] font-normal font-sans leading-[1.428] tracking-[-0.02em]">Resume & Interview Guidance</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
-    );
-  }
+    </div>
+  );
+}

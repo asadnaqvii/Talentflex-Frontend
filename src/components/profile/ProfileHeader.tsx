@@ -24,11 +24,11 @@ export default function ProfileHeader({
   onEditClick 
 }: ProfileHeaderProps) {
   return (
-    <div className="bg-white border border-[#EDEDED] rounded-3xl p-6">
-      <div className="flex flex-col items-center gap-6">
+    <div className="bg-white border border-[#EDEDED] rounded-3xl p-4 lg:p-6">
+      <div className="flex flex-col items-center gap-4 lg:gap-6">
         {/* Profile Picture and Info */}
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-[165px] h-[165px] rounded-full overflow-hidden">
+        <div className="flex flex-col items-center gap-3 lg:gap-4">
+          <div className="w-[120px] h-[120px] lg:w-[165px] lg:h-[165px] rounded-full overflow-hidden">
             <img 
               src={avatar}
               alt={name}

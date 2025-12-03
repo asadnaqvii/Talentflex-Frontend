@@ -104,18 +104,18 @@ export default function JobsPage() {
           onBackClick={() => {}}
         />
         
-        {/* Content */}
-        <div className="flex-1 flex justify-between items-stretch px-8 py-6 gap-8 bg-white">
-          {/* Left Column - Form */}
-          <div className="w-[464px] space-y-6 flex flex-col justify-center">
+        {/* Content - Responsive */}
+        <div className="flex-1 flex flex-col lg:flex-row lg:justify-between lg:items-stretch px-4 lg:px-8 py-4 lg:py-6 gap-6 lg:gap-8 bg-white">
+          {/* Left Column - Form - Full width on mobile, fixed width on desktop */}
+          <div className="w-full lg:w-[464px] space-y-4 lg:space-y-6 flex flex-col justify-center">
             {/* Header */}
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold text-black">Personalized Job Matching with AI</h2>
-              <p className="text-base text-[#676767]">Fill in your details, swipe through job cards, and let AI recommend the best-fit opportunities just for you</p>
+              <h2 className="text-xl lg:text-2xl font-bold text-black">Personalized Job Matching with AI</h2>
+              <p className="text-sm lg:text-base text-[#676767]">Fill in your details, swipe through job cards, and let AI recommend the best-fit opportunities just for you</p>
             </div>
 
-            {/* Form continues here - same as before but condensed for space */}
-            <div className="space-y-4">
+            {/* Form - Responsive */}
+            <div className="space-y-3 lg:space-y-4 max-h-[400px] lg:max-h-none overflow-y-auto lg:overflow-visible">
               {/* Job Title */}
               <div className="space-y-2">
                 <label className="text-sm font-bold text-[#676767]">Job Title</label>
@@ -124,13 +124,13 @@ export default function JobsPage() {
                     type="text"
                     value={formData.jobTitle}
                     onChange={(e) => handleInputChange('jobTitle', e.target.value)}
-                    className="w-full text-base text-[#ACACAF] outline-none"
+                    className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                   />
                 </div>
               </div>
 
-              {/* Job Type & Location Row */}
-              <div className="flex gap-4">
+              {/* Job Type & Location Row - Stack on mobile */}
+              <div className="flex flex-col sm:flex-row gap-3 lg:gap-4">
                 <div className="flex-1 space-y-2">
                   <label className="text-sm font-bold text-[#676767]">Job Type</label>
                   <div className="border-2 border-[#EDEDED] rounded-xl p-3">
@@ -138,7 +138,7 @@ export default function JobsPage() {
                       type="text"
                       value={formData.jobType}
                       onChange={(e) => handleInputChange('jobType', e.target.value)}
-                      className="w-full text-base text-[#ACACAF] outline-none"
+                      className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                     />
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export default function JobsPage() {
                       type="text"
                       value={formData.jobLocation}
                       onChange={(e) => handleInputChange('jobLocation', e.target.value)}
-                      className="w-full text-base text-[#ACACAF] outline-none"
+                      className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                     />
                   </div>
                 </div>
@@ -162,7 +162,7 @@ export default function JobsPage() {
                   <select
                     value={formData.experience}
                     onChange={(e) => handleInputChange('experience', e.target.value)}
-                    className="w-full text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
+                    className="w-full text-sm lg:text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
                   >
                     <option value="0 - 1 years">0 - 1 years</option>
                     <option value="2 - 5 years">2 - 5 years</option>
@@ -179,7 +179,7 @@ export default function JobsPage() {
                   <select
                     value={formData.education}
                     onChange={(e) => handleInputChange('education', e.target.value)}
-                    className="w-full text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
+                    className="w-full text-sm lg:text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
                   >
                     <option value="High School">High School</option>
                     <option value="Associate's">Associate&apos;s</option>
@@ -190,16 +190,16 @@ export default function JobsPage() {
                 </div>
               </div>
 
-              {/* AI Summary */}
-              <div className="space-y-2">
+              {/* AI Summary - Hidden on small mobile */}
+              <div className="space-y-2 hidden sm:block">
                 <label className="text-sm font-bold text-[#676767]">AI Summary</label>
-                <div className="border-2 border-[#EDEDED] rounded-xl p-4 space-y-3">
-                  <p className="text-base text-black leading-relaxed">{formData.aiSummary}</p>
+                <div className="border-2 border-[#EDEDED] rounded-xl p-3 lg:p-4 space-y-3">
+                  <p className="text-sm lg:text-base text-black leading-relaxed">{formData.aiSummary}</p>
                   <div className="flex flex-wrap gap-2">
                     {aiTags.map((tag, index) => (
                       <span
                         key={index}
-                        className="bg-[#EDEDED] text-black text-sm px-3 py-1.5 rounded-xl"
+                        className="bg-[#EDEDED] text-black text-xs lg:text-sm px-2 lg:px-3 py-1 lg:py-1.5 rounded-xl"
                       >
                         {tag}
                       </span>
@@ -209,26 +209,26 @@ export default function JobsPage() {
               </div>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 lg:gap-4">
               <button 
                 onClick={handlePersonalizeJob}
-                className="flex-1 bg-[#3D80F8] text-white font-bold py-4 rounded-lg hover:bg-blue-600 transition-colors"
+                className="flex-1 bg-[#3D80F8] text-white font-bold py-3 lg:py-4 rounded-lg hover:bg-blue-600 transition-colors"
               >
                 Personalized My Job
               </button>
               <button 
                 onClick={() => router.push('/jobs/list')}
-                className="px-6 py-4 border-2 border-[#3D80F8] text-[#3D80F8] font-bold rounded-lg hover:bg-[#3D80F8] hover:text-white transition-colors"
+                className="px-4 lg:px-6 py-3 lg:py-4 border-2 border-[#3D80F8] text-[#3D80F8] font-bold rounded-lg hover:bg-[#3D80F8] hover:text-white transition-colors"
               >
                 View All Jobs
               </button>
             </div>
           </div>
 
-          {/* Right Column - Job Card */}
+          {/* Right Column - Job Card - Full width on mobile */}
           <div className="flex items-center justify-center flex-1">
             <div 
-              className="relative w-[520px] h-full min-h-[700px] bg-[#EDEDED] rounded-3xl overflow-hidden cursor-pointer"
+              className="relative w-full max-w-[520px] h-[400px] lg:h-full lg:min-h-[700px] bg-[#EDEDED] rounded-3xl overflow-hidden cursor-pointer"
               style={{
                 backgroundImage: `linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, 1) 100%), url('/images/job-bg.jpg')`,
                 backgroundSize: 'cover',
@@ -237,17 +237,17 @@ export default function JobsPage() {
               onClick={handleCardClick}
             >
               {/* Top badges */}
-              <div className="absolute top-6 left-6 right-6 flex justify-between items-center z-10">
-                <div className="flex gap-2">
-                  <span className="px-3 py-1.5 rounded-xl text-[14px] font-normal bg-white/80 backdrop-blur-sm text-black leading-[20px] tracking-[-0.02em]">
+              <div className="absolute top-4 lg:top-6 left-4 lg:left-6 right-4 lg:right-6 flex justify-between items-center z-10">
+                <div className="flex gap-2 flex-wrap">
+                  <span className="px-2 lg:px-3 py-1 lg:py-1.5 rounded-xl text-[12px] lg:text-[14px] font-normal bg-white/80 backdrop-blur-sm text-black">
                     Full Time
                   </span>
-                  <span className="px-3 py-1.5 rounded-xl text-[14px] font-normal bg-white/80 backdrop-blur-sm text-black leading-[20px] tracking-[-0.02em]">
+                  <span className="px-2 lg:px-3 py-1 lg:py-1.5 rounded-xl text-[12px] lg:text-[14px] font-normal bg-white/80 backdrop-blur-sm text-black">
                     Remote
                   </span>
-                  <span className="px-3 py-1.5 rounded-xl text-[14px] font-normal bg-white/80 backdrop-blur-sm text-black flex items-center gap-2 leading-[20px] tracking-[-0.02em]">
-                    <div className="w-5 h-5 bg-[#EDEDED] rounded-full flex items-center justify-center">
-                      <svg className="w-3 h-3 text-[#111827]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <span className="px-2 lg:px-3 py-1 lg:py-1.5 rounded-xl text-[12px] lg:text-[14px] font-normal bg-white/80 backdrop-blur-sm text-black flex items-center gap-1 lg:gap-2">
+                    <div className="w-4 lg:w-5 h-4 lg:h-5 bg-[#EDEDED] rounded-full flex items-center justify-center">
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
@@ -259,62 +259,62 @@ export default function JobsPage() {
                     e.stopPropagation();
                     handleSkip();
                   }}
-                  className="border border-[#D3D3D3] bg-transparent text-white text-[12px] font-bold px-4 py-2 rounded-lg hover:bg-white/10 transition-colors leading-[16px] tracking-[-0.02em]"
+                  className="border border-[#D3D3D3] bg-transparent text-white text-[10px] lg:text-[12px] font-bold px-3 lg:px-4 py-1.5 lg:py-2 rounded-lg hover:bg-white/10 transition-colors"
                 >
                   Skip
                 </button>
               </div>
 
-              {/* Job content - shows differently based on state */}
+              {/* Job content - responsive */}
               {!showJobDetails ? (
                 // Before clicking - content at bottom
-                <div className="absolute bottom-6 left-6 right-6 space-y-3">
+                <div className="absolute bottom-4 lg:bottom-6 left-4 lg:left-6 right-4 lg:right-6 space-y-3">
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-col gap-2">
-                      <h3 className="text-[24px] font-bold text-white leading-[32px] tracking-[-0.02em]">{sampleJobs[0].title}</h3>
+                      <h3 className="text-[20px] lg:text-[24px] font-bold text-white">{sampleJobs[0].title}</h3>
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 bg-[#D9D9D9] rounded-full overflow-hidden">
+                        <div className="w-5 lg:w-6 h-5 lg:h-6 bg-[#D9D9D9] rounded-full overflow-hidden">
                           <img src="/images/company-logo.jpg" alt="Company" className="w-full h-full object-cover" />
                         </div>
-                        <span className="text-[16px] font-normal text-white leading-[24px] tracking-[-0.02em]">{sampleJobs[0].company}</span>
+                        <span className="text-[14px] lg:text-[16px] font-normal text-white">{sampleJobs[0].company}</span>
                       </div>
                     </div>
                     <div className="flex items-baseline gap-1">
-                      <span className="text-[32px] font-bold text-white leading-[40px] tracking-[-0.02em]">{sampleJobs[0].salary}</span>
-                      <span className="text-[14px] font-normal text-[#D3D3D3] leading-[20px] tracking-[-0.02em]">/mo</span>
+                      <span className="text-[28px] lg:text-[32px] font-bold text-white">{sampleJobs[0].salary}</span>
+                      <span className="text-[12px] lg:text-[14px] font-normal text-[#D3D3D3]">/mo</span>
                     </div>
                   </div>
-                  <p className="text-[14px] font-normal text-[#D3D3D3] leading-[20px] tracking-[-0.02em] line-clamp-2">
+                  <p className="text-[12px] lg:text-[14px] font-normal text-[#D3D3D3] line-clamp-2">
                     {sampleJobs[0].description}
                   </p>
                 </div>
               ) : (
                 // After clicking - expanded content with requirements
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A] to-[#1A1A1A]/0 min-h-[537px]">
-                  <div className="px-6 pb-6 pt-52">
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A] to-[#1A1A1A]/0 min-h-[400px] lg:min-h-[537px]">
+                  <div className="px-4 lg:px-6 pb-4 lg:pb-6 pt-32 lg:pt-52">
                     <div className="space-y-3">
                       <div className="flex flex-col gap-3">
                         <div className="flex flex-col gap-2">
-                          <h3 className="text-[24px] font-bold text-white leading-[32px] tracking-[-0.02em]">{sampleJobs[0].title}</h3>
+                          <h3 className="text-[20px] lg:text-[24px] font-bold text-white">{sampleJobs[0].title}</h3>
                           <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 bg-[#D9D9D9] rounded-full overflow-hidden">
+                            <div className="w-5 lg:w-6 h-5 lg:h-6 bg-[#D9D9D9] rounded-full overflow-hidden">
                               <img src="/images/company-logo.jpg" alt="Company" className="w-full h-full object-cover" />
                             </div>
-                            <span className="text-[16px] font-normal text-white leading-[24px] tracking-[-0.02em]">{sampleJobs[0].company}</span>
+                            <span className="text-[14px] lg:text-[16px] font-normal text-white">{sampleJobs[0].company}</span>
                           </div>
                         </div>
                         <div className="flex items-baseline gap-1">
-                          <span className="text-[32px] font-bold text-white leading-[40px] tracking-[-0.02em]">{sampleJobs[0].salary}</span>
-                          <span className="text-[14px] font-normal text-[#EDEDED] leading-[20px] tracking-[-0.02em]">/mo</span>
+                          <span className="text-[28px] lg:text-[32px] font-bold text-white">{sampleJobs[0].salary}</span>
+                          <span className="text-[12px] lg:text-[14px] font-normal text-[#EDEDED]">/mo</span>
                         </div>
                       </div>
-                      <p className="text-[14px] font-normal text-[#EDEDED] leading-[20px] tracking-[-0.02em]">
+                      <p className="text-[12px] lg:text-[14px] font-normal text-[#EDEDED]">
                         {sampleJobs[0].description}
                       </p>
                       
-                      {/* Requirements section */}
-                      <div className="mt-4 space-y-2">
-                        <h4 className="text-[16px] font-bold text-white leading-[24px] tracking-[-0.02em]">Requirements</h4>
+                      {/* Requirements section - Hidden on mobile for space */}
+                      <div className="mt-4 space-y-2 hidden lg:block">
+                        <h4 className="text-[16px] font-bold text-white">Requirements</h4>
                         <div className="space-y-2">
                           <div className="flex items-start gap-2">
                             <div className="w-5 h-5 rounded-full border border-white p-[3px] flex-shrink-0 mt-0.5">
@@ -322,7 +322,7 @@ export default function JobsPage() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                               </svg>
                             </div>
-                            <span className="text-[14px] font-normal text-[#EDEDED] leading-[20px] tracking-[-0.02em]">2+ years of experience in graphic design</span>
+                            <span className="text-[14px] font-normal text-[#EDEDED]">2+ years of experience in graphic design</span>
                           </div>
                           <div className="flex items-start gap-2">
                             <div className="w-5 h-5 rounded-full border border-white p-[3px] flex-shrink-0 mt-0.5">
@@ -330,23 +330,7 @@ export default function JobsPage() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                               </svg>
                             </div>
-                            <span className="text-[14px] font-normal text-[#EDEDED] leading-[20px] tracking-[-0.02em]">Proficiency in Adobe Creative Suite (Photoshop, Illustrator, InDesign)</span>
-                          </div>
-                          <div className="flex items-start gap-2">
-                            <div className="w-5 h-5 rounded-full border border-white p-[3px] flex-shrink-0 mt-0.5">
-                              <svg className="w-full h-full text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                              </svg>
-                            </div>
-                            <span className="text-[14px] font-normal text-[#EDEDED] leading-[20px] tracking-[-0.02em]">Strong portfolio showcasing branding, digital, and print designs</span>
-                          </div>
-                          <div className="flex items-start gap-2">
-                            <div className="w-5 h-5 rounded-full border border-white p-[3px] flex-shrink-0 mt-0.5">
-                              <svg className="w-full h-full text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                              </svg>
-                            </div>
-                            <span className="text-[14px] font-normal text-[#EDEDED] leading-[20px] tracking-[-0.02em]">Ability to work in a fast-paced environment and meet deadlines</span>
+                            <span className="text-[14px] font-normal text-[#EDEDED]">Proficiency in Adobe Creative Suite</span>
                           </div>
                         </div>
                       </div>
@@ -355,7 +339,7 @@ export default function JobsPage() {
                 </div>
               )}
 
-              {/* Navigation arrows - only show when description is not expanded */}
+              {/* Navigation arrows - responsive */}
               {!showJobDetails && (
                 <>
                   <button 
@@ -363,9 +347,9 @@ export default function JobsPage() {
                       e.stopPropagation();
                       handleSwipeLeft();
                     }}
-                    className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    className="absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 w-10 lg:w-12 h-10 lg:h-12 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
                   >
-                    <svg className="w-[14px] h-[14px] text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-[12px] lg:w-[14px] h-[12px] lg:h-[14px] text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
@@ -375,9 +359,9 @@ export default function JobsPage() {
                       e.stopPropagation();
                       handleSwipeRight();
                     }}
-                    className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    className="absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 w-10 lg:w-12 h-10 lg:h-12 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors"
                   >
-                    <svg className="w-[14px] h-[14px] text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-[12px] lg:w-[14px] h-[12px] lg:h-[14px] text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </button>
@@ -400,18 +384,18 @@ export default function JobsPage() {
         onBackClick={() => {}}
       />
       
-      {/* Content */}
-      <div className="flex-1 flex justify-between items-stretch px-8 py-6 gap-8 bg-white">
-        {/* Left Column - Form */}
-        <div className="w-[464px] space-y-6 flex flex-col justify-center">
+      {/* Content - Responsive */}
+      <div className="flex-1 flex flex-col lg:flex-row lg:justify-between lg:items-stretch px-4 lg:px-8 py-4 lg:py-6 gap-6 lg:gap-8 bg-white">
+        {/* Left Column - Form - Full width on mobile */}
+        <div className="w-full lg:w-[464px] space-y-4 lg:space-y-6 flex flex-col justify-center">
           {/* Header */}
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-black">Personalized Job Matching with AI</h2>
-            <p className="text-base text-[#676767]">Fill in your details, swipe through job cards, and let AI recommend the best-fit opportunities just for you</p>
+            <h2 className="text-xl lg:text-2xl font-bold text-black">Personalized Job Matching with AI</h2>
+            <p className="text-sm lg:text-base text-[#676767]">Fill in your details, swipe through job cards, and let AI recommend the best-fit opportunities just for you</p>
           </div>
 
-          {/* Form */}
-          <div className="space-y-4">
+          {/* Form - Responsive */}
+          <div className="space-y-3 lg:space-y-4">
             {/* Job Title */}
             <div className="space-y-2">
               <label className="text-sm font-bold text-[#676767]">Job Title</label>
@@ -420,13 +404,13 @@ export default function JobsPage() {
                   type="text"
                   value={formData.jobTitle}
                   onChange={(e) => handleInputChange('jobTitle', e.target.value)}
-                  className="w-full text-base text-[#ACACAF] outline-none"
+                  className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                 />
               </div>
             </div>
 
-            {/* Job Type & Location Row */}
-            <div className="flex gap-4">
+            {/* Job Type & Location Row - Stack on mobile */}
+            <div className="flex flex-col sm:flex-row gap-3 lg:gap-4">
               <div className="flex-1 space-y-2">
                 <label className="text-sm font-bold text-[#676767]">Job Type</label>
                 <div className="border-2 border-[#EDEDED] rounded-xl p-3">
@@ -434,7 +418,7 @@ export default function JobsPage() {
                     type="text"
                     value={formData.jobType}
                     onChange={(e) => handleInputChange('jobType', e.target.value)}
-                    className="w-full text-base text-[#ACACAF] outline-none"
+                    className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                   />
                 </div>
               </div>
@@ -445,7 +429,7 @@ export default function JobsPage() {
                     type="text"
                     value={formData.jobLocation}
                     onChange={(e) => handleInputChange('jobLocation', e.target.value)}
-                    className="w-full text-base text-[#ACACAF] outline-none"
+                    className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                   />
                 </div>
               </div>
@@ -460,16 +444,16 @@ export default function JobsPage() {
                     type="text"
                     value={formData.salaryRangeFrom}
                     onChange={(e) => handleInputChange('salaryRangeFrom', e.target.value)}
-                    className="w-full text-base text-[#ACACAF] outline-none"
+                    className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                   />
                 </div>
-                <span className="text-base text-black">-</span>
+                <span className="text-sm lg:text-base text-black">-</span>
                 <div className="flex-1 border-2 border-[#EDEDED] rounded-xl p-3">
                   <input
                     type="text"
                     value={formData.salaryRangeTo}
                     onChange={(e) => handleInputChange('salaryRangeTo', e.target.value)}
-                    className="w-full text-base text-[#ACACAF] outline-none"
+                    className="w-full text-sm lg:text-base text-[#ACACAF] outline-none"
                   />
                 </div>
               </div>
@@ -482,7 +466,7 @@ export default function JobsPage() {
                 <select
                   value={formData.experience}
                   onChange={(e) => handleInputChange('experience', e.target.value)}
-                  className="w-full text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
+                  className="w-full text-sm lg:text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
                 >
                   <option value="0 - 1 years">0 - 1 years</option>
                   <option value="2 - 5 years">2 - 5 years</option>
@@ -499,7 +483,7 @@ export default function JobsPage() {
                 <select
                   value={formData.education}
                   onChange={(e) => handleInputChange('education', e.target.value)}
-                  className="w-full text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
+                  className="w-full text-sm lg:text-base text-[#ACACAF] outline-none bg-transparent cursor-pointer"
                 >
                   <option value="High School">High School</option>
                   <option value="Associate's">Associate&apos;s</option>
@@ -513,13 +497,13 @@ export default function JobsPage() {
             {/* AI Summary */}
             <div className="space-y-2">
               <label className="text-sm font-bold text-[#676767]">AI Summary</label>
-              <div className="border-2 border-[#EDEDED] rounded-xl p-4 space-y-3">
-                <p className="text-base text-black leading-relaxed">{formData.aiSummary}</p>
+              <div className="border-2 border-[#EDEDED] rounded-xl p-3 lg:p-4 space-y-3">
+                <p className="text-sm lg:text-base text-black leading-relaxed">{formData.aiSummary}</p>
                 <div className="flex flex-wrap gap-2">
                   {aiTags.map((tag, index) => (
                     <span
                       key={index}
-                      className="bg-[#EDEDED] text-black text-sm px-3 py-1.5 rounded-xl"
+                      className="bg-[#EDEDED] text-black text-xs lg:text-sm px-2 lg:px-3 py-1 lg:py-1.5 rounded-xl"
                     >
                       {tag}
                     </span>
@@ -531,18 +515,25 @@ export default function JobsPage() {
 
           <button 
             onClick={handlePersonalizeJob}
-            className="w-full bg-[#3D80F8] text-white font-bold py-4 rounded-lg hover:bg-blue-600 transition-colors"
+            className="w-full bg-[#3D80F8] text-white font-bold py-3 lg:py-4 rounded-lg hover:bg-blue-600 transition-colors"
           >
             Personalized My Job
           </button>
         </div>
 
-        {/* Right Column - Placeholder */}
-        <div className="flex items-center justify-center flex-1">
+        {/* Right Column - Placeholder - Hidden on mobile, shown on desktop */}
+        <div className="hidden lg:flex flex-1 justify-end">
           <div className="w-[520px] h-full min-h-[700px] bg-[#EDEDED] rounded-3xl flex items-center justify-center">
             <div className="text-center text-[#676767]">
               <p className="text-lg">Job cards will appear here after personalization</p>
             </div>
+          </div>
+        </div>
+
+        {/* Mobile Placeholder - Shown only on mobile */}
+        <div className="lg:hidden w-full h-[300px] bg-[#EDEDED] rounded-3xl flex items-center justify-center">
+          <div className="text-center text-[#676767] px-4">
+            <p className="text-base">Job cards will appear here after personalization</p>
           </div>
         </div>
       </div>

@@ -28,6 +28,8 @@ const challenges: Challenge[] = [
 ];
 
 function ChallengeCard({ challenge }: { challenge: Challenge }) {
+  const router = useRouter();
+  
   const getStatusBgColor = (status: string) => {
     switch (status) {
       case 'On Progress':
@@ -55,33 +57,47 @@ function ChallengeCard({ challenge }: { challenge: Challenge }) {
   };
 
   return (
-    <div className="bg-white border border-[#EDEDED] rounded-2xl p-3">
+    <div className="bg-white border border-[#EDEDED] rounded-xl p-3 flex gap-3 items-center cursor-pointer hover:shadow-md transition-all hover:border-[#3D80F8]"
+         onClick={() => router.push('/challenges')}>
       {/* Header Image */}
-      <div className="h-[86px] rounded-xl mb-4" style={{ backgroundColor: '#EDEDED' }}>
-        {/* Placeholder for background image */}
+      <div className="w-[60px] h-[60px] rounded-xl bg-[#EDEDED] flex-shrink-0 relative overflow-hidden">
+        {/* Placeholder for background image with icon */}
+        <div className="w-full h-full flex items-center justify-center">
+          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+            <span className="text-lg">🎨</span>
+          </div>
+        </div>
       </div>
 
       {/* Content */}
-      <div className="flex items-center justify-between">
-        <div className="flex-1 space-y-2">
-          <div className="space-y-2">
-            <div 
-              className="inline-block px-2 py-1 rounded text-[10px] font-normal"
-              style={{ 
-                backgroundColor: getStatusBgColor(challenge.status),
-                color: challenge.statusColor
-              }}
-            >
-              {challenge.status}
-            </div>
-            <div className="space-y-1">
-              <h3 className="font-bold text-sm text-black">{challenge.title}</h3>
-              <p className="text-xs text-[#676767] leading-4">{challenge.description}</p>
-            </div>
-          </div>
+      <div className="flex-1 min-w-0">
+        <div 
+          className="inline-block px-2 py-1 rounded text-[10px] font-medium mb-1"
+          style={{ 
+            backgroundColor: getStatusBgColor(challenge.status),
+            color: challenge.statusColor
+          }}
+        >
+          {challenge.status}
         </div>
         
-        <button className="border border-[#D3D3D3] text-[#1A1A1A] font-bold text-xs px-4 py-2 rounded hover:bg-gray-50 transition-colors">
+        <h3 className="font-bold text-sm text-black mb-1 truncate">{challenge.title}</h3>
+        <p className="text-xs text-[#676767] leading-4 line-clamp-2">{challenge.description}</p>
+      </div>
+      
+      {/* Action Button */}
+      <div className="flex-shrink-0">
+        <button 
+          className="border border-[#D3D3D3] text-[#1A1A1A] font-bold text-xs px-3 py-2 rounded hover:bg-gray-50 transition-colors"
+          onClick={(e) => {
+            e.stopPropagation();
+            if (challenge.status === 'On Progress') {
+              router.push('/ai-coach');
+            } else {
+              router.push('/challenges');
+            }
+          }}
+        >
           {getButtonText(challenge.status)}
         </button>
       </div>
@@ -93,7 +109,7 @@ export default function ChallengeHub() {
   const router = useRouter();
   
   return (
-    <div className="bg-white border border-[#EDEDED] rounded-3xl p-6 space-y-4">
+    <div className="bg-white border border-[#EDEDED] rounded-3xl p-4 lg:p-6 space-y-4">
       {/* Header */}
       <div className="flex justify-between items-center">
         <h2 className="text-xl font-bold text-[#1A1A1A]">Challenge Hub</h2>
@@ -105,9 +121,9 @@ export default function ChallengeHub() {
         </button>
       </div>
 
-      {/* Challenge Cards */}
-      <div className="space-y-3">
-        {challenges.map((challenge) => (
+      {/* Challenge Cards - Only show first 3 */}
+      <div className="space-y-2">
+        {challenges.slice(0, 3).map((challenge) => (
           <ChallengeCard key={challenge.id} challenge={challenge} />
         ))}
       </div>

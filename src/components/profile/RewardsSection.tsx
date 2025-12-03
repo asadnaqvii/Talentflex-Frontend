@@ -12,7 +12,7 @@ interface RewardCardProps {
 
 function RewardCard({ title, subtitle, amount, status, image }: RewardCardProps) {
   return (
-    <div className="w-80 border border-[#EDEDED] rounded-2xl p-6">
+    <div className="w-full sm:w-80 border border-[#EDEDED] rounded-2xl p-4 lg:p-6">
       <div className="flex flex-col gap-5">
         {/* Image */}
         <div className="w-20 h-20 rounded-xl overflow-hidden">
@@ -101,15 +101,13 @@ export default function RewardsSection({ rewards }: RewardsSectionProps) {
         </div>
       </div>
 
-      {/* Rewards Grid */}
+      {/* Rewards Grid - Responsive */}
       <div 
         ref={scrollRef}
-        className="flex gap-3 overflow-x-auto scrollbar-hide"
+        className="flex gap-3 overflow-x-auto scrollbar-hide pb-2"
         style={{ 
           scrollbarWidth: 'none', 
-          msOverflowStyle: 'none',
-          width: '100%',
-          maxWidth: 'calc(2 * 320px + 12px)' // Show exactly 2 cards: 320px each + 12px gap
+          msOverflowStyle: 'none'
         }}
       >
         {rewards.map((reward) => (

@@ -74,59 +74,59 @@ export default function InterviewConfirmationPage() {
   // Original Confirmation View
   return (
     <div className="flex-1 bg-white rounded-tl-3xl min-h-screen flex flex-col">
-      {/* Top Bar */}
-      <div className="flex justify-between items-center px-8 py-6 border-b border-[#EDEDED]">
-        <div className="flex items-center gap-6">
+      {/* Top Bar - Responsive */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center px-4 sm:px-6 lg:px-8 py-4 sm:py-6 border-b border-[#EDEDED] gap-4">
+        <div className="flex items-center gap-3 sm:gap-6 w-full sm:w-auto">
           {/* Back Button */}
           <button 
             onClick={() => router.back()}
-            className="w-12 h-12 border border-[#EDEDED] rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors"
+            className="w-10 h-10 sm:w-12 sm:h-12 border border-[#EDEDED] rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors"
           >
             <ArrowLeft className="w-5 h-5 text-[#1A1A1A]" />
           </button>
           
           {/* Title */}
-          <h1 className="text-[32px] font-bold text-[#1A1A1A] tracking-[-0.02em]">
+          <h1 className="text-xl sm:text-2xl lg:text-[32px] font-bold text-[#1A1A1A] tracking-[-0.02em]">
             Interview Test
           </h1>
 
-          {/* Search/Filter Input */}
-          <div className="w-[200px] border border-[#B5B5B5] rounded-lg px-4 py-2 flex items-center gap-2">
+          {/* Search/Filter Input - Hidden on mobile */}
+          <div className="hidden lg:block w-[200px] border border-[#B5B5B5] rounded-lg px-4 py-2">
             <input 
               type="text"
               placeholder="Search..."
-              className="flex-1 outline-none text-sm text-[#1A1A1A] placeholder-[#969699]"
+              className="w-full outline-none text-sm text-[#1A1A1A] placeholder-[#969699]"
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
-          {/* AI Career Coach Button */}
-          <button className="px-6 py-3 bg-gradient-to-r from-[#D96570] to-[#4A83F0] text-white font-bold text-sm rounded-lg hover:opacity-90 transition-opacity">
+        <div className="flex items-center gap-2 sm:gap-4 lg:gap-6">
+          {/* AI Career Coach Button - Hidden on mobile */}
+          <button className="hidden sm:block px-3 sm:px-4 lg:px-6 py-2 sm:py-3 bg-gradient-to-r from-[#D96570] to-[#4A83F0] text-white font-bold text-xs sm:text-sm rounded-lg hover:opacity-90 transition-opacity">
             AI Career Coach
           </button>
 
-          {/* User Actions */}
+          {/* User Actions - Responsive */}
           <div className="flex items-center gap-2">
-            <button className="w-10 h-10 rounded-full bg-[#F6F6F6] flex items-center justify-center hover:bg-gray-200 transition-colors">
-              <MessageSquare className="w-5 h-5 text-[#676767]" />
+            <button className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#F6F6F6] flex items-center justify-center hover:bg-gray-200 transition-colors">
+              <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-[#676767]" />
             </button>
-            <button className="w-10 h-10 rounded-full bg-[#F6F6F6] flex items-center justify-center hover:bg-gray-200 transition-colors">
-              <Users className="w-5 h-5 text-[#676767]" />
+            <button className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#F6F6F6] flex items-center justify-center hover:bg-gray-200 transition-colors">
+              <Users className="w-4 h-4 sm:w-5 sm:h-5 text-[#676767]" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="p-8">
+      {/* Main Content - Responsive */}
+      <div className="p-4 sm:p-6 lg:p-8">
         <div className="max-w-[1112px] mx-auto">
-          {/* Left Column */}
-          <div className="grid grid-cols-[1fr_440px] gap-8">
-            <div className="space-y-6">
-              {/* Header with Date and Go To Room Button */}
-              <div className="flex justify-between items-center">
-                <h2 className="text-xl font-bold text-black tracking-[-0.02em]">
+          {/* Responsive Grid */}
+          <div className="grid grid-cols-1 xl:grid-cols-[1fr_440px] gap-4 sm:gap-6 lg:gap-8">
+            <div className="space-y-4 sm:space-y-6">
+              {/* Header with Date and Go To Room Button - Responsive */}
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <h2 className="text-base sm:text-lg lg:text-xl font-bold text-black tracking-[-0.02em]">
                   Interview scheduled for {interviewDate.toLocaleDateString('en-US', { 
                     month: 'long', 
                     day: 'numeric', 
@@ -135,14 +135,14 @@ export default function InterviewConfirmationPage() {
                 </h2>
                 <button 
                   onClick={handleGoToRoom}
-                  className="px-6 py-3 border border-[#D3D3D3] rounded-lg font-bold text-sm text-[#1A1A1A] hover:bg-gray-50 transition-colors"
+                  className="px-4 sm:px-6 py-2 sm:py-3 border border-[#D3D3D3] rounded-lg font-bold text-xs sm:text-sm text-[#1A1A1A] hover:bg-gray-50 transition-colors w-full sm:w-auto"
                 >
                   Go To Room
                 </button>
               </div>
 
-              {/* Video Preview Section */}
-              <div className="relative h-80 bg-[#EDEDED] rounded-xl overflow-hidden">
+              {/* Video Preview Section - Responsive */}
+              <div className="relative h-60 sm:h-72 lg:h-80 bg-[#EDEDED] rounded-xl overflow-hidden">
                 {interviewCompleted ? (
                   <>
                     {/* Interview Completed View */}
@@ -257,10 +257,10 @@ export default function InterviewConfirmationPage() {
                 )}
               </div>
 
-              {/* Cards Grid */}
-              <div className="grid grid-cols-2 gap-6">
-                {/* AI Interview Score Card */}
-                <div className="border border-[#EDEDED] rounded-3xl p-6 h-[370px] relative">
+              {/* Cards Grid - Responsive */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                {/* AI Interview Score Card - Responsive */}
+                <div className="border border-[#EDEDED] rounded-2xl sm:rounded-3xl p-4 sm:p-6 h-[300px] sm:h-[370px] relative">
                   <h3 className="text-xl font-bold text-[#1A1A1A] mb-4 tracking-[-0.02em]">
                     AI Interview Score
                   </h3>
@@ -336,8 +336,8 @@ export default function InterviewConfirmationPage() {
                   )}
                 </div>
 
-                {/* Job Fit Analysis Card */}
-                <div className="border border-[#EDEDED] rounded-3xl p-6 h-[370px] relative">
+                {/* Job Fit Analysis Card - Responsive */}
+                <div className="border border-[#EDEDED] rounded-2xl sm:rounded-3xl p-4 sm:p-6 h-[300px] sm:h-[370px] relative">
                   <h3 className="text-xl font-bold text-[#1A1A1A] mb-4 tracking-[-0.02em]">
                     Job Fit Analysis
                   </h3>
@@ -391,10 +391,10 @@ export default function InterviewConfirmationPage() {
                 </div>
               </div>
 
-              {/* Additional Cards Row - Resume and Case Study */}
-              <div className="grid grid-cols-2 gap-6">
-                {/* Resume Card */}
-                <div className="border border-[#EDEDED] rounded-3xl p-6 h-[370px]">
+              {/* Additional Cards Row - Resume and Case Study - Responsive */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                {/* Resume Card - Responsive */}
+                <div className="border border-[#EDEDED] rounded-2xl sm:rounded-3xl p-4 sm:p-6 h-[300px] sm:h-[370px]">
                   <h3 className="text-xl font-bold text-[#1A1A1A] mb-4 tracking-[-0.02em]">
                     Resume
                   </h3>
@@ -423,8 +423,8 @@ export default function InterviewConfirmationPage() {
                   </div>
                 </div>
 
-                {/* Case Study Card */}
-                <div className="border border-[#EDEDED] rounded-3xl p-6 h-[370px]">
+                {/* Case Study Card - Responsive */}
+                <div className="border border-[#EDEDED] rounded-2xl sm:rounded-3xl p-4 sm:p-6 h-[300px] sm:h-[370px]">
                   <h3 className="text-xl font-bold text-[#1A1A1A] mb-4 tracking-[-0.02em]">
                     Case Study
                   </h3>
@@ -448,11 +448,11 @@ export default function InterviewConfirmationPage() {
               </div>
             </div>
 
-            {/* Right Column */}
-            <div className="space-y-6">
-              {/* Overall Score Summary */}
-              <div className="border border-[#EDEDED] rounded-3xl p-6 relative">
-                <h3 className="text-xl font-bold text-[#1A1A1A] mb-4 tracking-[-0.02em]">
+            {/* Right Column - Responsive */}
+            <div className="space-y-4 sm:space-y-6">
+              {/* Overall Score Summary - Responsive */}
+              <div className="border border-[#EDEDED] rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative">
+                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-[#1A1A1A] mb-3 sm:mb-4 tracking-[-0.02em]">
                   Overall Score Summary
                 </h3>
                 
@@ -523,10 +523,10 @@ export default function InterviewConfirmationPage() {
                 )}
               </div>
 
-              {/* Interview Transcript */}
-              <div className="border border-[#EDEDED] rounded-3xl p-6 flex-1">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-[#1A1A1A] tracking-[-0.02em]">
+              {/* Interview Transcript - Responsive */}
+              <div className="border border-[#EDEDED] rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex-1">
+                <div className="flex items-center justify-between mb-3 sm:mb-4">
+                  <h3 className="text-base sm:text-lg lg:text-xl font-bold text-[#1A1A1A] tracking-[-0.02em]">
                     Interview Transcript
                   </h3>
                   {showAIInterview && (
@@ -541,24 +541,24 @@ export default function InterviewConfirmationPage() {
                   )}
                 </div>
                 
-                {/* Transcript Content Area */}
-                <div className="space-y-3 h-[400px] overflow-y-auto">
+                {/* Transcript Content Area - Responsive */}
+                <div className="space-y-2 sm:space-y-3 h-[250px] sm:h-[350px] lg:h-[400px] overflow-y-auto">
                   {(showAIInterview || interviewCompleted) ? (
                     // Show messages when AI interview is active or completed
                     transcriptMessages.map((msg) => (
-                      <div key={msg.id} className={`p-3 rounded-lg ${msg.speaker === "AI Interviewer" ? 'bg-[#F6F6F6]' : 'bg-blue-50 ml-8'}`}>
+                      <div key={msg.id} className={`p-2 sm:p-3 rounded-lg ${msg.speaker === "AI Interviewer" ? 'bg-[#F6F6F6]' : 'bg-blue-50 ml-4 sm:ml-8'}`}>
                         <div className="flex justify-between items-start mb-1">
-                          <p className="text-xs text-[#969699] font-medium">{msg.speaker}</p>
-                          <p className="text-xs text-[#969699]">{msg.time}</p>
+                          <p className="text-[10px] sm:text-xs text-[#969699] font-medium">{msg.speaker}</p>
+                          <p className="text-[10px] sm:text-xs text-[#969699]">{msg.time}</p>
                         </div>
-                        <p className="text-sm text-[#1A1A1A]">{msg.message}</p>
+                        <p className="text-xs sm:text-sm text-[#1A1A1A]">{msg.message}</p>
                       </div>
                     ))
                   ) : (
                     // Show waiting message when not active
-                    <div className="p-3 bg-[#F6F6F6] rounded-lg">
-                      <p className="text-xs text-[#969699] mb-1">AI Interviewer</p>
-                      <p className="text-sm text-[#1A1A1A]">Waiting for interview to begin...</p>
+                    <div className="p-2 sm:p-3 bg-[#F6F6F6] rounded-lg">
+                      <p className="text-[10px] sm:text-xs text-[#969699] mb-1">AI Interviewer</p>
+                      <p className="text-xs sm:text-sm text-[#1A1A1A]">Waiting for interview to begin...</p>
                     </div>
                   )}
                 </div>
@@ -566,27 +566,27 @@ export default function InterviewConfirmationPage() {
                 {/* Divider */}
                 <div className="border-t border-[#EDEDED] my-4" />
 
-                {/* Input Area */}
-                <div className="flex items-center gap-3">
+                {/* Input Area - Responsive */}
+                <div className="flex items-center gap-2 sm:gap-3">
                   <input 
                     type="text"
                     placeholder="Type your response..."
                     value={currentMessage}
                     onChange={(e) => setCurrentMessage(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                    className="flex-1 px-4 py-2 border border-[#D3D3D3] rounded-lg text-sm outline-none focus:border-[#3D80F8] transition-colors"
+                    className="flex-1 px-3 sm:px-4 py-1.5 sm:py-2 border border-[#D3D3D3] rounded-lg text-xs sm:text-sm outline-none focus:border-[#3D80F8] transition-colors"
                     disabled={!showAIInterview}
                   />
                   <button 
                     onClick={handleSendMessage}
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-colors ${
                       showAIInterview 
                         ? 'bg-[#3D80F8] hover:bg-blue-600' 
                         : 'bg-[#F6F6F6] hover:bg-gray-200'
                     }`}
                     disabled={!showAIInterview}
                   >
-                    <Send className={`w-5 h-5 ${showAIInterview ? 'text-white' : 'text-[#969699]'}`} />
+                    <Send className={`w-4 h-4 sm:w-5 sm:h-5 ${showAIInterview ? 'text-white' : 'text-[#969699]'}`} />
                   </button>
                 </div>
               </div>
