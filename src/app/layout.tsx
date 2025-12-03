@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { MockAuthProvider } from "@/contexts/MockAuthContext";
 
 export const metadata: Metadata = {
   title: "TalentFlex - Dashboard",
@@ -14,7 +15,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        {children}
+        <MockAuthProvider>
+          {children}
+        </MockAuthProvider>
       </body>
     </html>
   );
